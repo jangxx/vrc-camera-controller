@@ -85,7 +85,11 @@ try:
 		if active_controller is not None:
 			active_controller.update()
 
-		time.sleep(step - (time.monotonic() - start))
+		sleep = step - (time.monotonic() - start)
+
+		if sleep > 0:
+			time.sleep(sleep)
+			
 		start = time.monotonic()
 finally:
 	zeroconf.close()
